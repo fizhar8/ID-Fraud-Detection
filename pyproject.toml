@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "native-pdf-anomaly-check"
+version = "0.1.0"
+description = "Native and scanned PDF anomaly detection with OCR-assisted scanned document checks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "boto3>=1.35.0",
+  "click>=8.1.0",
+  "numpy>=1.26.0",
+  "opencv-python>=4.9.0",
+  "PyMuPDF>=1.24.0",
+  "requests>=2.31.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+paddle = [
+  "paddleocr>=3.0.0",
+]
+
+[project.scripts]
+native-pdf-check = "native_pdf_anomaly_check.cli:cli"
+paddle-layout-check = "paddle_layout_app:main"
+component-baseline-check = "component_baseline_app:main"
+id-row-check = "id_row_check:main"
+prod-id-validation-request = "prod_id_validation.cli:main"
+
+[tool.setuptools]
+py-modules = ["paddle_layout_app", "component_baseline_app", "id_row_check", "main"]
+
+[tool.setuptools.packages.find]
+include = ["native_pdf_anomaly_check*", "prod_id_validation*"]
